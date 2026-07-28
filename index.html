@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ikkyu Attendance MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section id="loginPage" class="screen active">
+      <div class="card login-card">
+        <h1>Beer Attendance</h1>
+        <p class="subtitle">Employee Time Attendance App Version 1.0</p> 
+        <label>อีเมล</label> 
+        <input id="emailInput" type="email" placeholder="กรอกอีเมล" value="กรอกอีเมล" /> 
+        <label>รหัสผ่าน</label> 
+        <input id="passwordInput" type="password" placeholder="password" value="1234" />
+        <button onclick="login()">เข้าสู่ระบบ</button> 
+        <p class="hint">ทดลองเข้าสู่ระบบ</p> 
+      </div>
+    </section>
+
+    <section id="homePage" class="screen">
+      <div class="topbar">
+        <div>
+          <h2>Hi! Beer.</h2>
+          <p id="todayText"></p>
+        </div>
+        <button class="ghost" onclick="logout()">ออกจากระบบ</button>
+      </div>
+
+      <div class="time-box">
+        <div id="clockText">08:00</div>
+        <p id="statusText">ยังไม่ได้ลงเวลา</p>
+      </div>
+
+      <div class="actions">
+        <button class="primary" onclick="checkIn()">เข้างาน</button>
+        <button class="danger" onclick="checkOut()">เลิกงาน</button>
+      </div>
+
+      <div class="menu-grid">
+
+    <button onclick="showPage('profilePage')">
+        👤 ข้อมูลพนักงาน
+    </button>
+
+    <button onclick="renderHistory(); showPage('historyPage')">
+        🕒 ประวัติการลงเวลา
+    </button>
+
+    <button onclick="showComingSoon('ระบบลางาน')">
+        📝 ลางาน
+    </button>
+
+    <button onclick="showComingSoon('ระบบ OT')">
+        ⏰ ขอ OT
+    </button>
+
+    <button onclick="showComingSoon('หนังสือรับรอง')">
+        📄 ขอหนังสือรับรอง
+    </button>
+
+    <button onclick="showComingSoon('สลิปเงินเดือน')">
+        💰 สลิปเงินเดือน
+    </button>
+
+</div>
+    </section>
+
+    <section id="successPage" class="screen">
+      <div class="card success-card">
+        <div class="big-time" id="successTime">08:00</div>
+        <h2 id="successMessage">เข้างานเรียบร้อย</h2>
+        <p id="successDetail"></p>
+        <button onclick="showPage('homePage')">กลับหน้าแรก</button>
+      </div>
+    </section>
+
+    <section id="historyPage" class="screen">
+      <div class="topbar">
+        <h2>ประวัติการเข้า-เลิกงาน</h2>
+        <button class="ghost" onclick="showPage('homePage')">กลับ</button>
+      </div>
+
+      <div class="history-header">
+        <span>วันที่</span>
+        <span>เวลาเข้างาน</span>
+        <span>เวลาเลิกงาน</span>
+      </div>
+      <div id="historyList"></div>
+    </section>
+
+    <section id="profilePage" class="screen">
+      <div class="topbar">
+        <h2>ข้อมูลพนักงาน</h2>
+        <button class="ghost" onclick="showPage('homePage')">กลับ</button>
+      </div>
+
+      <div class="card profile-card">
+        <div class="avatar">B</div>
+        <div class="profile-row"><strong>ชื่อ</strong><span>Beer</span></div>
+        <div class="profile-row"><strong>นามสกุล</strong><span>Demo</span></div>
+        <div class="profile-row"><strong>เบอร์โทร</strong><span>000-000-0000</span></div>
+        <div class="profile-row"><strong>ที่อยู่</strong><span>Bangkok</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
